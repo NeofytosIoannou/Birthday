@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Τα γενέθλια του Νεοφύτου</title>
+<meta name="claude:search" content="An interactive birthday dinner invitation in Cypriot Greek. Guests tap a beer glass to fill it, then answer yes or no, and the no button dodges. Bright blue and beer-gold party card.">
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@800&family=Sofia+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#1f4fd1;--ink:#fff;--beer:#ffb81c;--foam:#fff7e0;--dark:#12214a}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f2766}}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.1rem/1.5 "Sofia Sans",sans-serif;text-align:center;overflow-x:hidden}
+main{max-width:24rem;margin:auto;padding:2rem 1.25rem}
+h1{font:800 3.6rem/.95 "Sofia Sans Extra Condensed",sans-serif;margin:0 0 1rem}
+button,a.btn{font:700 1.15rem "Sofia Sans",sans-serif;border:0;border-radius:99px;padding:.8rem 1.6rem;cursor:pointer;text-decoration:none;display:inline-block}
+button:focus-visible,a:focus-visible{outline:3px solid var(--foam);outline-offset:3px}
+#glass{display:block;margin:1rem auto;width:9rem;height:12rem;padding:0;border:6px solid var(--foam);border-top:0;border-radius:0 0 1.6rem 1.6rem;background:transparent;position:relative;overflow:hidden}
+#beer{position:absolute;left:0;right:0;bottom:0;height:0;background:var(--beer);border-top:0 solid var(--foam);transition:height .3s,border-width .3s}
+.yes{background:var(--beer);color:var(--dark)}
+#no{background:var(--foam);color:var(--dark);position:relative;transition:transform .2s;margin-left:.5rem}
+[hidden]{display:none!important}
+.c{position:fixed;top:-2rem;font-size:1.6rem;animation:f 2.5s linear forwards;pointer-events:none}
+@keyframes f{to{transform:translateY(110vh) rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.c{display:none}#beer,#no{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<h1>Βρόδερ, έσιεις πρόσκληση!</h1>
+<section id="pour">
+<p>Πάτα το ποτήρι να το γεμώσεις.</p>
+<button id="glass" aria-label="Γέμωσε το ποτήρι"><span id="beer"></span></button>
+</section>
+<section id="invite" hidden>
+<p>Στις <b>28 του μήνα</b> κάμνω τραπέζι σπίτι μου για τα γενέθλιά μου. Έσιει φαΐν, ποτά τζαι καλή παρέα. Λείπεις μόνο εσύ 🍻</p>
+<p><b>Έρκεσαι;</b><br>Απάντα μου στο Instagram να ξέρω.</p>
+<button class="yes" id="yes">Έρκουμαι!</button><button id="no">Όι</button>
+</section>
+<section id="done" hidden>
+<p><b>Άτε γεια μας! 🎉</b><br>Έλα πεινασμένος.<br>Στείλε μου στο Instagram να ξέρω.</p>
+<a class="btn yes" target="_blank" rel="noopener" href="https://www.instagram.com/direct/inbox/">Άνοιξε το Instagram</a>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);let n=0,d=0;
+$('glass').onclick=()=>{n++;$('beer').style.height=Math.min(n*25,100)+'%';$('beer').style.borderTopWidth='18px';if(n===4)setTimeout(()=>{$('pour').hidden=true;$('invite').hidden=false},600)};
+const dodge=()=>{d++;const msg=['Σίουρα;','Σκέφτου το','Έσιει σούβλα...','Εντάξει, έρκουμαι'];$('no').textContent=msg[Math.min(d-1,3)];if(d<4)$('no').style.transform=`translate(${(d%2?-1:1)*40}px,${d*14}px)`;else{$('no').style.transform='none';$('no').className='yes';$('no').onclick=party}};
+function party(){$('invite').hidden=true;$('done').hidden=false;for(let i=0;i<30;i++){const s=document.createElement('span');s.className='c';s.textContent=['🍻','🎉','🎂'][i%3];s.style.left=Math.random()*95+'vw';s.style.animationDelay=Math.random()+'s';document.body.append(s);setTimeout(()=>s.remove(),3800)}}
+$('yes').onclick=party;$('no').onclick=dodge;
+</script>
+</body>
+</html>

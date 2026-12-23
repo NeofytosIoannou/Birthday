@@ -35,7 +35,6 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--foam);outline-offse
 <section id="invite" hidden>
 <p>Στις <b>28 του μήνα</b> κάμνω τραπέζι σπίτι μου για τα γενέθλιά μου. Έσιει φαΐν, ποτά τζαι καλή παρέα. Λείπεις μόνο εσύ 🍻</p>
 <p><b>Έρκεσαι;</b><br>Απάντα μου στο Instagram να ξέρω.</p>
-<p><input id="name" aria-label="Το όνομά σου" placeholder="Το όνομά σου" autocomplete="name" maxlength="60" style="font:inherit;padding:.7rem 1rem;border:0;border-radius:99px;text-align:center;width:80%"></p>
 <button class="yes" id="yes">Έρκουμαι!</button><button id="no">Όι</button>
 </section>
 <section id="done" hidden>
@@ -47,8 +46,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--foam);outline-offse
 const $=id=>document.getElementById(id);let n=0,d=0;
 $('glass').onclick=()=>{n++;$('beer').style.height=Math.min(n*25,100)+'%';$('beer').style.borderTopWidth='18px';if(n===4)setTimeout(()=>{$('pour').hidden=true;$('invite').hidden=false},600)};
 const dodge=()=>{d++;const msg=['Σίουρα;','Σκέφτου το','Έσιει σούβλα...','Εντάξει, έρκουμαι'];$('no').textContent=msg[Math.min(d-1,3)];if(d<4)$('no').style.transform=`translate(${(d%2?-1:1)*40}px,${d*14}px)`;else{$('no').style.transform='none';$('no').className='yes';$('no').onclick=party}};
-function party(){const v=$('name').value.trim();if(!v){$('name').placeholder='Γράψε πρώτα το όνομά σου';$('name').focus();return}
-fetch('https://docs.google.com/forms/d/e/1FAIpQLScnDPs2w56gaiIMLJ7IPDhyvVVZxyyXlZRx-yc_8Ew6lpoJdw/formResponse',{method:'POST',mode:'no-cors',body:new URLSearchParams({'entry.1804941682':v})}).catch(()=>{});$('invite').hidden=true;$('done').hidden=false;for(let i=0;i<30;i++){const s=document.createElement('span');s.className='c';s.textContent=['🍻','🎉','🎂'][i%3];s.style.left=Math.random()*95+'vw';s.style.animationDelay=Math.random()+'s';document.body.append(s);setTimeout(()=>s.remove(),3800)}}
+function party(){$('invite').hidden=true;$('done').hidden=false;for(let i=0;i<30;i++){const s=document.createElement('span');s.className='c';s.textContent=['🍻','🎉','🎂'][i%3];s.style.left=Math.random()*95+'vw';s.style.animationDelay=Math.random()+'s';document.body.append(s);setTimeout(()=>s.remove(),3800)}}
 $('yes').onclick=party;$('no').onclick=dodge;
 </script>
 </body>
